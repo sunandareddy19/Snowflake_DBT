@@ -1,0 +1,57 @@
+CREATE TABLE EMP (
+    EID INT,
+    AGE INT
+);
+INSERT INTO EMP (EID, AGE) VALUES
+(101, 19),
+(102, 20),
+(103, 30),
+(104, 17),
+(105, 25),
+(106, 45),
+(107, 16),
+(108, 21),
+(109, 35),
+(110, 18),
+(111, 22),
+(112, 50),
+(113, 19),
+(114, 28),
+(115, 15),
+(116, 40),
+(117, 23),
+(118, 32),
+(119, 20),
+(120, 60),
+(121, 17),
+(122, 26),
+(123, 38),
+(124, 18),
+(125, 55);
+SELECT * FROM EMP;
+SELECT EID, AGE,
+    CASE
+        WHEN AGE >= 20 THEN 'MAJOR'
+        ELSE 'MINOR'
+    END AS STATUS FROM EMP;
+
+CREATE TABLE DAYS( ID INT);
+INSERT INTO DAYS(ID) VALUES
+(1), (2), (3), (4), (5),
+(6), (7), (8), (9), (10),
+(11), (12), (13), (14), (15),
+(16), (17), (18), (19), (20);
+SELECT * FROM DAYS;
+SELECT ID,
+    CASE
+        WHEN ID = 1 THEN 'MONDAY'
+        WHEN ID = 2 THEN 'TUESDAY'
+        WHEN ID = 3 THEN 'WEDNESDAY'
+        WHEN ID = 4 THEN 'THURSDAY'
+        WHEN ID = 5 THEN 'FRIDAY'
+        WHEN ID = 6 THEN 'SATURDAY'
+        WHEN ID = 7 THEN 'SUNDAY'
+        ELSE 'INVALID DAY'
+    END AS DAY
+FROM DAYS ORDER BY ID;
+    
